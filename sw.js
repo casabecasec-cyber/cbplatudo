@@ -1,3 +1,3 @@
-const C='platudo-2';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icono-192.png','icono-180.png'])))});
+const C='platudo-3';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icono-192.png','icono-180.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('platudo')).map(x=>caches.delete(x))))));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||e.request.url.endsWith('.apk'))return;e.respondWith(fetch(e.request).then(r=>{const k=r.clone();if(r.ok)caches.open(C).then(c=>c.put(e.request.mode==='navigate'?'./':e.request,k));return r}).catch(()=>caches.match(e.request.mode==='navigate'?'./':e.request)))});
